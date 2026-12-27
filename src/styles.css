@@ -1,6 +1,6 @@
-
 :root {
-  --orange: #FFA638;
+  --orange: #ffa638;
+  --yellow: #ebcb98;
 }
 
 /* Colores */
@@ -39,7 +39,7 @@
 
 /* Login */
 .login-shadow {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.650);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
 }
 
 /* Campos de entrada */
@@ -69,4 +69,12 @@
 .password-input::-webkit-credentials-auto-fill-button {
   visibility: hidden;
   display: none !important;
+}
+
+.titulo-navbar {
+  font-family: "Elms Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+  color: var(--yellow);
 }
