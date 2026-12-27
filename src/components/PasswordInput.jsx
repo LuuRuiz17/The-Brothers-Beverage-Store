@@ -5,7 +5,7 @@ function PasswordInput() {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
-    <div className="password-container w-75 m-auto my-4">
+    <div className="password-container w-75 m-auto mt-4 mb-2">
       <input
         type={showPassword ? "text" : "password"}
         placeholder="Contraseña"
