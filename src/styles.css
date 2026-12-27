@@ -1,0 +1,72 @@
+
+:root {
+  --orange: #FFA638;
+}
+
+/* Colores */
+.bg-orange {
+  background-color: var(--orange);
+}
+
+/* Botones */
+.btn-orange:hover {
+  background-color: var(--orange);
+}
+
+.password-button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #6c757d;
+  cursor: pointer;
+}
+
+.password-button:hover {
+  color: #f28c28;
+}
+
+.password-button:focus-visible {
+  outline: 2px solid #f28c28;
+  border-radius: 4px;
+}
+
+/* Login */
+.login-shadow {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.650);
+}
+
+/* Campos de entrada */
+.password-container {
+  position: relative;
+}
+
+.password-input {
+  width: 100%;
+  padding: 10px 45px 10px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  outline: none;
+  font-size: 1rem;
+}
+
+.password-input:focus {
+  border-color: #f28c28;
+  box-shadow: 0 0 0 2px rgba(242, 140, 40, 0.2);
+}
+
+/* Ocultar botón nativo del navegador */
+.password-input::-ms-reveal {
+  display: none;
+}
+
+.password-input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+}
