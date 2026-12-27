@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import Login from './components/Login';
+// import Login from './components/Login';
+import PaginaPrincipal from './components/PaginaPrincipal';
 import "./styles.css"
 
 function App() {
@@ -9,7 +10,8 @@ function App() {
   return (
     <>
     <section className='bg-dark vh-100'>
-      <Login></Login>
+      {/* <Login></Login> */}
+      <PaginaPrincipal></PaginaPrincipal>
     </section>
     </>
   )

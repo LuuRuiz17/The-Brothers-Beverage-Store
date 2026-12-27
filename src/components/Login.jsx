@@ -26,10 +26,14 @@ function Login() {
                 />
                 <PasswordInput />
               </div>
-
-              <button className="btn w-75 bg-orange btn-orange mb-4 p-2 fs-5 fw-bold">
-                Ingresar
-              </button>
+              <div className="d-flex flex-column justify-content-center align-items-center">
+                <button className="btn w-75 bg-orange btn-orange my-4 p-2 fs-5 fw-bold">
+                  Ingresar
+                </button>
+                <a href="" className="text-light text-center text-decoration-none">
+                  ¿Olvidaste tu contraseña?
+                </a>
+              </div>
             </div>
           </div>
         </article>
