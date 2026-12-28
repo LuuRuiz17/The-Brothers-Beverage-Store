@@ -1,21 +1,33 @@
-import { useState } from 'react'
+import { Routes, Route } from "react-router-dom";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "bootstrap-icons/font/bootstrap-icons.css";
-// import Login from './components/Login';
-import PaginaPrincipal from './components/PaginaPrincipal';
-import "./styles.css"
+import PaginaPrincipal from "./components/PaginaPrincipal";
+import Productos from "./components/Productos";
+import "./styles.css";
+
+// function Inicio() {
+//   return <h1>Inicio</h1>;
+// }
+
+// function Vender() {
+//   return <h1>Vender</h1>;
+// }
+
+// function Compras() {
+//   return <h1>Compras</h1>;
+// }
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-    <section className='bg-dark vh-100'>
-      {/* <Login></Login> */}
-      <PaginaPrincipal></PaginaPrincipal>
-    </section>
-    </>
-  )
+    <Routes>
+      <Route path="/" element={<PaginaPrincipal />}>
+        {/* <Route index element={<Inicio />} />
+        <Route path="vender" element={<Vender />} /> */}
+        <Route path="productos" element={<Productos />} />
+        {/* <Route path="compras" element={<Compras />} /> */}
+      </Route>
+    </Routes>
+  );
 }
 
-export default App
+export default App;

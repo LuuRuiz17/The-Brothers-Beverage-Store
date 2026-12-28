@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Outlet } from "react-router-dom";
 import BarraDeNavegacion from "./BarraDeNavegacion";
 import Footer from "./Footer";
 import MenuLateral from "./MenuLateral";
@@ -9,16 +10,20 @@ function PaginaPrincipal() {
   const [opcionActiva, setOpcionActiva] = useState("Vender");
 
   return (
-    <div className="pagina-principal">
+    <div className="pagina-principal bg-dark">
       <BarraDeNavegacion alternarMenu={() => setMenuAbierto(!menuAbierto)} />
 
       <div className="cuerpo">
         <MenuLateral
           menuAbierto={menuAbierto}
           opcionActiva={opcionActiva}
-          seleccionarOpcion={setOpcionActiva}/>
+          seleccionarOpcion={setOpcionActiva}
+        />
+        {/* <main className="contenedor-principal">
+          <Productos></Productos>
+        </main> */}
         <main className="contenedor-principal">
-            <Productos></Productos>
+          <Outlet />
         </main>
       </div>
 
