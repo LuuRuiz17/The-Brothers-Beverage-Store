@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap-icons/font/bootstrap-icons.css";
 // import Login from './components/Login';
 import PaginaPrincipal from './components/PaginaPrincipal';
 import "./styles.css"
