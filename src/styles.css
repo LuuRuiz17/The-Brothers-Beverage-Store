@@ -100,10 +100,23 @@
   padding: 12px;
   background-color: #2b3035;
   border-right: 1px solid #454c53;
+
+  overflow: hidden;
+  opacity: 1;
+
+  transition: 
+    width 0.3s ease,
+    min-width 0.3s ease,
+    opacity 0.3s ease,
+    padding 0.3s ease;
 }
 
 .menu-lateral.oculto {
-  display: none;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  opacity: 0;
+  border: none;
 }
 
 .opcion-menu {
@@ -138,4 +151,13 @@
     z-index: 10;
     overflow-y: auto;
   }
+}
+
+.btn-menu{
+  border: none;
+}
+
+.btn-menu:hover{
+  color: #ced4da;
+  border: none;
 }

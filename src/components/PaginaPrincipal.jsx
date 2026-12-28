@@ -9,7 +9,7 @@ function PaginaPrincipal() {
 
   return (
     <div className="pagina-principal">
-      <BarraDeNavegacion />
+      <BarraDeNavegacion alternarMenu={() => setMenuAbierto(!menuAbierto)} />
 
       <div className="cuerpo">
         <MenuLateral
