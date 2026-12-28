@@ -78,3 +78,13 @@
   font-style: normal;
   color: var(--yellow);
 }
+
+.pagina-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenedor-principal {
+  flex-grow: 1;
+}
