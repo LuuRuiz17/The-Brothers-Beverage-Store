@@ -2,6 +2,7 @@ import { useState } from "react";
 import BarraDeNavegacion from "./BarraDeNavegacion";
 import Footer from "./Footer";
 import MenuLateral from "./MenuLateral";
+import Productos from "./Productos";
 
 function PaginaPrincipal() {
   const [menuAbierto, setMenuAbierto] = useState(true);
@@ -15,11 +16,9 @@ function PaginaPrincipal() {
         <MenuLateral
           menuAbierto={menuAbierto}
           opcionActiva={opcionActiva}
-          seleccionarOpcion={setOpcionActiva}
-        />
-
+          seleccionarOpcion={setOpcionActiva}/>
         <main className="contenedor-principal">
-          <h1>{opcionActiva}</h1>
+            <Productos></Productos>
         </main>
       </div>
 
