@@ -3,7 +3,7 @@ import TablaProductos from "./TablaProductos";
 function Productos() {
   return (
     <section className="mx-5 mt-3">
-      <article className="d-flex justify-content-between align-items-center">
+      <article className="d-flex justify-content-between align-items-center mb-3">
         <div className="d-flex">
           <i className="bi bi-box-seam text-yellow fs-2 mt-1"></i>
 

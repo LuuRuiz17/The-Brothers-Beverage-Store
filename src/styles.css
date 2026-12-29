@@ -203,3 +203,7 @@
     align-items: flex-start !important;
   }
 }
+
+.rbt-input-main::placeholder {
+  color: #f8f9fa;
+}
