@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import Table from "react-bootstrap/Table";
 import Spinner from "react-bootstrap/Spinner";
+import { Typeahead } from "react-bootstrap-typeahead";
+import "react-bootstrap-typeahead/css/Typeahead.css";
+import Selector from "./Selector";
 
 function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [seleccionado, setSeleccionado] = useState([]);
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
 
   const [paginaActual, setPaginaActual] = useState(1);
   const [productosPorPagina, setProductosPorPagina] = useState(10);
@@ -14,7 +19,6 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
     const obtenerProductos = async () => {
       try {
         setCargando(true);
-        // Ajustá la URL según el puerto donde corra tu FastAPI
         const respuesta = await fetch("http://localhost:8000/productos");
         if (!respuesta.ok) {
           throw new Error("No se pudieron cargar los productos");
@@ -31,10 +35,35 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
     obtenerProductos();
   }, []);
 
-  const totalPaginas = Math.ceil(productos.length / productosPorPagina);
+  // Extrae solo la categoría principal (antes de " / ") sin repetidos y ordenadas A-Z
+  const categoriasUnicas = [
+    ...new Set(
+      productos
+        .map((p) => (p.categoria ? p.categoria.split(" / ")[0] : null))
+        .filter(Boolean)
+    ),
+  ].sort();
+
+  // Aplica ambos filtros: Typeahead + Selector de categoría
+  const productosFiltrados = productos.filter((producto) => {
+    const coincideBuscador =
+      seleccionado.length === 0 ||
+      seleccionado.some((s) => s.id_producto === producto.id_producto);
+
+    const categoriaProducto = producto.categoria
+      ? producto.categoria.split(" / ")[0]
+      : "";
+    const coincideCategoria =
+      categoriaSeleccionada === "" ||
+      categoriaProducto === categoriaSeleccionada;
+
+    return coincideBuscador && coincideCategoria;
+  });
+
+  const totalPaginas = Math.ceil(productosFiltrados.length / productosPorPagina);
   const indiceInicial = (paginaActual - 1) * productosPorPagina;
   const indiceFinal = indiceInicial + productosPorPagina;
-  const productosActuales = productos.slice(indiceInicial, indiceFinal);
+  const productosActuales = productosFiltrados.slice(indiceInicial, indiceFinal);
 
   if (cargando) {
     return (
@@ -55,6 +84,38 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
 
   return (
     <div>
+      {/* Buscador Typeahead + Selector de categorías */}
+      <div className="d-flex flex-wrap gap-3 mb-3 align-items-center justify-content-between">
+        <div className="w-50" style={{ minWidth: "260px" }}>
+          <Typeahead
+            id="buscador-productos"
+            labelKey={(producto) => `${producto.codigo} - ${producto.nombre}`}
+            options={productos}
+            selected={seleccionado}
+            onChange={(selected) => {
+              setSeleccionado(selected);
+              setPaginaActual(1);
+            }}
+            placeholder="Buscar por código o nombre..."
+            emptyLabel="No se encontraron productos"
+            clearButton
+            inputProps={{
+              className: "bg-dark text-light border-secondary",
+              style: { color: "#ffffff" },
+            }}
+          />
+        </div>
+
+        <Selector
+          categorias={categoriasUnicas}
+          categoriaSeleccionada={categoriaSeleccionada}
+          onCambiarCategoria={(cat) => {
+            setCategoriaSeleccionada(cat);
+            setPaginaActual(1);
+          }}
+        />
+      </div>
+
       <Table
         responsive
         striped
@@ -78,7 +139,7 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
           {productosActuales.length === 0 ? (
             <tr>
               <td colSpan="8" className="py-4 text-muted">
-                No hay productos cargados para mostrar.
+                No hay productos que coincidan con los filtros.
               </td>
             </tr>
           ) : (
@@ -102,7 +163,7 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
                     <button
                       className="btn btn-sm btn-info me-2"
                       title="Ver detalle"
-                      onClick={() => onVerDetalle(producto.id_producto)}
+                      onClick={() => onVerDetalle?.(producto.id_producto)}
                     >
                       <i className="bi bi-eye"></i>
                     </button>
@@ -110,7 +171,7 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
                     <button
                       className="btn btn-sm btn-warning me-2"
                       title="Editar"
-                      onClick={() => onEditar(producto)}
+                      onClick={() => onEditar?.(producto)}
                     >
                       <i className="bi bi-pencil-square"></i>
                     </button>
@@ -118,7 +179,7 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
                     <button
                       className="btn btn-sm btn-danger"
                       title="Borrar"
-                      onClick={() => onBorrar(producto)}
+                      onClick={() => onBorrar?.(producto)}
                     >
                       <i className="bi bi-trash"></i>
                     </button>
@@ -133,9 +194,9 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
       <section className="paginacion-productos d-flex justify-content-between align-items-center mb-4">
         <article className="d-flex align-items-center gap-3 text-light">
           <span>
-            Mostrando {productos.length === 0 ? 0 : indiceInicial + 1} a{" "}
-            {Math.min(indiceFinal, productos.length)} de {productos.length}{" "}
-            productos
+            Mostrando {productosFiltrados.length === 0 ? 0 : indiceInicial + 1} a{" "}
+            {Math.min(indiceFinal, productosFiltrados.length)} de{" "}
+            {productosFiltrados.length} productos
           </span>
 
           <div className="d-flex gap-2">
