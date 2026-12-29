@@ -5,7 +5,7 @@ import { Typeahead } from "react-bootstrap-typeahead";
 import "react-bootstrap-typeahead/css/Typeahead.css";
 import Selector from "./Selector";
 
-function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
+function TablaProductos({ onVerDetalle, onEditar, onBorrar, recargar }) {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -33,7 +33,7 @@ function TablaProductos({ onVerDetalle, onEditar, onBorrar }) {
     };
 
     obtenerProductos();
-  }, []);
+  }, [recargar]);
 
   // Extrae solo la categoría principal (antes de " / ") sin repetidos y ordenadas A-Z
   const categoriasUnicas = [
