@@ -193,7 +193,10 @@ function ModalNuevaCompra({ show, onHide, onGuardado }) {
       setGuardando(true);
       const res = await fetch("http://localhost:8000/compras", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: JSON.stringify({
           id_proveedor: Number(idProveedor),
           id_ubicacion: Number(idUbicacion),

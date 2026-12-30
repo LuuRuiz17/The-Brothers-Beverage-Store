@@ -144,7 +144,10 @@ function Caja() {
         `http://localhost:8000/tesoreria/saldos/${cuentaEditando.id_cuenta}`,
         {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
           body: JSON.stringify({ saldo_inicial: Number(nuevoSaldoInicial) || 0 }),
         }
       );
@@ -168,7 +171,10 @@ function Caja() {
       setProcesando(true);
       const res = await fetch("http://localhost:8000/caja/abrir", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: JSON.stringify({
           saldo_inicial_efectivo: Number(saldoInicial) || 0,
           observaciones: obsApertura.trim() || null,
@@ -201,7 +207,10 @@ function Caja() {
       setProcesando(true);
       const res = await fetch("http://localhost:8000/caja/movimientos", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: JSON.stringify({
           id_categoria_movimiento: Number(idCategoriaMov),
           tipo: tipoMov,
@@ -232,7 +241,10 @@ function Caja() {
       setProcesando(true);
       const res = await fetch("http://localhost:8000/caja/cerrar", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
         body: JSON.stringify({}),
       });
       const data = await res.json();
@@ -249,7 +261,7 @@ function Caja() {
       setProcesando(false);
     }
   };
-
+  
   const abierta = estadoCaja?.abierta;
   const resumen = estadoCaja?.resumen;
   const movimientos = estadoCaja?.movimientos || [];
