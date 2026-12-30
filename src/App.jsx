@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./styles.css";
@@ -10,6 +10,7 @@ import Compras from "./components/Compras";
 import Ventas from "./components/Ventas";
 import Caja from "./components/Caja";
 import Vencimientos from "./components/Vencimientos";
+import Usuarios from "./components/Usuarios";
 
 function App() {
   const [usuario, setUsuario] = useState(() => {
@@ -35,11 +36,22 @@ function App() {
           <PaginaPrincipal usuario={usuario} onLogout={handleCerrarSesion} />
         }
       >
-        <Route path="productos" element={<Productos />} />
-        <Route path="vencimientos" element={<Vencimientos />} />
-        <Route path="compras" element={<Compras />} />
+        {/* Rutas disponibles para Admin y Empleado */}
         <Route path="vender" element={<Ventas />} />
-        <Route path="caja" element={<Caja />} />
+        <Route path="productos" element={<Productos />} />
+
+        {/* Rutas exclusivas para Administrador (id_rol === 1) */}
+        {usuario.id_rol === 1 && (
+          <>
+            <Route path="vencimientos" element={<Vencimientos />} />
+            <Route path="compras" element={<Compras />} />
+            <Route path="caja" element={<Caja />} />
+            <Route path="usuarios" element={<Usuarios />} />
+          </>
+        )}
+
+        {/* Cualquier otra ruta o intento de acceso no permitido redirige a /vender */}
+        <Route path="*" element={<Navigate to="/vender" replace />} />
       </Route>
     </Routes>
   );

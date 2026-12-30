@@ -20,6 +20,7 @@ function PaginaPrincipal({ usuario, onLogout }) {
           menuAbierto={menuAbierto}
           opcionActiva={opcionActiva}
           seleccionarOpcion={setOpcionActiva}
+          usuario={usuario}
         />
         <main className="contenedor-principal">
           <Outlet />
