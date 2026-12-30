@@ -11,6 +11,7 @@ import Ventas from "./components/Ventas";
 import Caja from "./components/Caja";
 import Vencimientos from "./components/Vencimientos";
 import Usuarios from "./components/Usuarios";
+import Error404 from "./components/Error404";
 
 function App() {
   const [usuario, setUsuario] = useState(() => {
@@ -36,6 +37,9 @@ function App() {
           <PaginaPrincipal usuario={usuario} onLogout={handleCerrarSesion} />
         }
       >
+        {/* Cuando entra a "/", redirige directo a /vender */}
+        <Route index element={<Navigate to="/vender" replace />} />
+
         {/* Rutas disponibles para Admin y Empleado */}
         <Route path="vender" element={<Ventas />} />
         <Route path="productos" element={<Productos />} />
@@ -50,8 +54,8 @@ function App() {
           </>
         )}
 
-        {/* Cualquier otra ruta o intento de acceso no permitido redirige a /vender */}
-        <Route path="*" element={<Navigate to="/vender" replace />} />
+        {/* Cualquier ruta inexistente o no permitida para el empleado muestra Error404 */}
+        <Route path="*" element={<Error404 />} />
       </Route>
     </Routes>
   );
