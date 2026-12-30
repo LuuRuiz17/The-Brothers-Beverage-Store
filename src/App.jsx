@@ -7,6 +7,7 @@ import "./styles.css";
 import Vencimientos from "./components/Vencimientos";
 import Compras from "./components/Compras";
 import Ventas from "./components/Ventas";
+import Caja from "./components/Caja";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="vencimientos" element={<Vencimientos/>}></Route>
         <Route path="compras" element={<Compras/>}></Route>
         <Route path="vender" element={<Ventas/>}></Route>
+        <Route path="caja" element={<Caja/>}></Route>
       </Route>
     </Routes>
   );

@@ -39,6 +39,10 @@ function ModalNuevaCompra({ show, onHide, onGuardado }) {
   const [nuevoProvNombre, setNuevoProvNombre] = useState("");
   const [nuevoProvTel, setNuevoProvTel] = useState("");
 
+  // Pago en Caja / Tesorería
+  const [registrarEnCaja, setRegistrarEnCaja] = useState(true);
+  const [medioPago, setMedioPago] = useState("");
+
   const [cargando, setCargando] = useState(false);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState(null);
@@ -75,6 +79,8 @@ function ModalNuevaCompra({ show, onHide, onGuardado }) {
         setFechaCompra(hoyISO());
         setComprobante("");
         setItems([lineaVacia()]);
+        setRegistrarEnCaja(true);
+        setMedioPago("");
       } catch (err) {
         setError("Error al cargar proveedores, ubicaciones o productos.");
       } finally {
@@ -161,6 +167,11 @@ function ModalNuevaCompra({ show, onHide, onGuardado }) {
       return;
     }
 
+    if (registrarEnCaja && !medioPago) {
+      setError("Seleccioná con qué medio de pago abonaste la compra.");
+      return;
+    }
+
     const itemsValidos = items
       .filter((it) => it.id_producto && Number(it.cantidad) > 0)
       .map((it) => ({
@@ -189,6 +200,8 @@ function ModalNuevaCompra({ show, onHide, onGuardado }) {
           fecha_compra: fechaCompra,
           comprobante: comprobante.trim() || null,
           items: itemsValidos,
+          registrar_en_caja: registrarEnCaja,
+          medio_pago: registrarEnCaja ? medioPago : null,
         }),
       });
 
@@ -499,7 +512,40 @@ function ModalNuevaCompra({ show, onHide, onGuardado }) {
                 ))}
               </datalist>
 
-              <div className="d-flex justify-content-end mt-3">
+              {/* Pago en Caja / Tesorería + Total */}
+              <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 border-top border-secondary pt-3 mt-3">
+                <div>
+                  <Form.Check
+                    type="checkbox"
+                    id="check-registrar-en-caja"
+                    label="Registrar pago ahora (descuenta de Caja / Tesorería)"
+                    checked={registrarEnCaja}
+                    onChange={(e) => setRegistrarEnCaja(e.target.checked)}
+                    className="text-light mb-2"
+                  />
+                  {registrarEnCaja && (
+                    <div style={{ minWidth: "240px" }}>
+                      <Form.Label className="small text-secondary mb-1">
+                        Medio de pago *
+                      </Form.Label>
+                      <Form.Select
+                        size="sm"
+                        value={medioPago}
+                        onChange={(e) => setMedioPago(e.target.value)}
+                        className="bg-dark text-light border-secondary"
+                        style={{ ...estiloSelectOscuro, color: "#ffffff" }}
+                        required
+                      >
+                        <option value="">Seleccionar medio de pago...</option>
+                        <option value="efectivo">Efectivo</option>
+                        <option value="transferencia">Transferencia</option>
+                        <option value="mercado_pago">Mercado Pago</option>
+                        <option value="tarjeta">Tarjeta</option>
+                      </Form.Select>
+                    </div>
+                  )}
+                </div>
+
                 <h5 className="mb-0 text-light">
                   Total compra:{" "}
                   <span className="text-warning fw-bold">
