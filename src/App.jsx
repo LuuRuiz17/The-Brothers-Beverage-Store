@@ -10,6 +10,7 @@ import Compras from "./components/Compras";
 import Ventas from "./components/Ventas";
 import Caja from "./components/Caja";
 import Vencimientos from "./components/Vencimientos";
+import Usuarios from "./components/Usuarios";
 
 function App() {
   const [usuario, setUsuario] = useState(() => {
@@ -40,6 +41,9 @@ function App() {
         <Route path="compras" element={<Compras />} />
         <Route path="vender" element={<Ventas />} />
         <Route path="caja" element={<Caja />} />
+        {usuario.id_rol === 1 && (
+          <Route path="usuarios" element={<Usuarios />} />
+        )}
       </Route>
     </Routes>
   );
