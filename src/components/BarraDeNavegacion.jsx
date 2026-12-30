@@ -3,7 +3,7 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import Logo from "../img/Logo.png";
 
-function BarraDeNavegacion({ alternarMenu }) {
+function BarraDeNavegacion({ alternarMenu, usuario, onLogout }) {
   return (
     <Navbar className="bg-body-tertiary" data-bs-theme="dark">
       <button
@@ -37,8 +37,12 @@ function BarraDeNavegacion({ alternarMenu }) {
         </a>
 
         <Nav className="ms-auto">
-          <Nav.Link href="#home">Administrador</Nav.Link>
-          <Nav.Link href="#features">Cerrar Sesión</Nav.Link>
+          <Nav.Link href="#home">
+            {usuario?.nombre_completo || usuario?.username || "Usuario"}
+          </Nav.Link>
+          <Nav.Link onClick={onLogout} role="button">
+            Cerrar Sesión
+          </Nav.Link>
         </Nav>
       </Container>
     </Navbar>
